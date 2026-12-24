@@ -350,3 +350,17 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08}h1{font-size:
   background:linear-gradient(145deg,rgba(250,247,250,.82),rgba(237,230,245,.78));
 }
 </style>
+
+
+<style>
+/* Astrology cards stay clickable, but never underline their copy on hover or focus. */
+.astrology .astro-item a.astro-inquiry,
+.astrology .astro-item a.astro-inquiry:hover,
+.astrology .astro-item a.astro-inquiry:focus,
+.astrology .astro-item a.astro-inquiry p,
+.astrology .astro-item a.astro-inquiry:hover p,
+.astrology .astro-item a.astro-inquiry:focus p{
+  text-decoration:none !important;
+  text-decoration-line:none !important;
+}
+</style>
