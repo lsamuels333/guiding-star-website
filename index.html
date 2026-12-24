@@ -507,3 +507,12 @@ document.getElementById('astro-web3form')?.addEventListener('submit', function(e
 /* Give the message prompt a little more breathing room below the time zone field. */
 .astro-contact-form label[for="astro-message"]{margin-top:14px}
 </style>
+
+<style>
+/* Keep inquiry form fields inside the form container on all screen sizes. */
+.astro-booking-wrap{box-sizing:border-box;width:calc(100% - 24px)}
+.astro-contact-form{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+.astro-contact-form>*{min-width:0;box-sizing:border-box}
+.astro-contact-form input,.astro-contact-form select,.astro-contact-form textarea{box-sizing:border-box;max-width:100%}
+@media(max-width:560px){.astro-contact-form{grid-template-columns:minmax(0,1fr)}}
+</style>
