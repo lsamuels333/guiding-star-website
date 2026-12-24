@@ -397,3 +397,20 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08}h1{font-size:
   .hero .attribution{margin:10px auto 0}
 }
 </style>
+
+
+<style>
+/* Final mobile refinements */
+@media (max-width:800px) {
+  .hero .brandline {
+    display:none !important;
+  }
+  .astrology .astro-item:nth-child(2)>div,
+  .astrology .astro-item:nth-child(4)>div {
+    background:linear-gradient(145deg,rgba(250,247,250,.68),rgba(237,230,245,.62)) !important;
+  }
+  .astrology .astro-item:nth-child(4) .astro-art {
+    object-position:center 12% !important;
+  }
+}
+</style>
