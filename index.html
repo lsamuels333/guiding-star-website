@@ -288,3 +288,18 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08}h1{font-size:
 .astro-booking-button{display:inline-block;padding:14px 34px;border-radius:999px;background:#826A9D;color:#fff!important;text-decoration:none;font:600 1rem var(--sans);letter-spacing:.03em;box-shadow:0 6px 18px rgba(73,55,83,.18),0 0 20px rgba(166,137,207,.22)}
 .astro-booking-button:hover{background:#6f588a}
 </style>
+
+/* Slightly translucent reading panels and better breathing room below the hero image */
+.astrology .astro-item:nth-child(2)>div,
+.astrology .astro-item:nth-child(4)>div{
+  background:linear-gradient(145deg,rgba(250,247,250,.82),rgba(237,230,245,.78));
+}
+
+/* Give the Jung quote room to sit comfortably above the Coaching section */
+@media(max-width:800px){
+  .hero{
+    min-height:480px;
+    padding:76px 22px 110px;
+  }
+  .hero .quote{margin-top:0}
+}
