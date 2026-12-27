@@ -534,3 +534,24 @@ document.addEventListener('click', function(event) {
   if (select) select.value = link.getAttribute('data-inquiry');
 });
 </script>
+
+
+<style>
+/* Give the Astrology and Yoga inquiry buttons a soft, noticeable glow. */
+.astrology .service-inquiry-cta .astro-booking-button{
+  box-shadow:0 6px 18px rgba(73,55,83,.20),0 0 18px rgba(166,137,207,.48),0 0 34px rgba(166,137,207,.30);
+  transition:box-shadow .2s ease,transform .2s ease,background .2s ease;
+}
+.astrology .service-inquiry-cta .astro-booking-button:hover{
+  box-shadow:0 8px 22px rgba(73,55,83,.24),0 0 24px rgba(166,137,207,.62),0 0 42px rgba(166,137,207,.38);
+  transform:translateY(-2px);
+}
+.yoga-inquiry-cta .astro-booking-button{
+  box-shadow:0 6px 18px rgba(143,91,34,.20),0 0 18px rgba(221,166,83,.52),0 0 34px rgba(221,166,83,.32);
+  transition:box-shadow .2s ease,transform .2s ease,background .2s ease;
+}
+.yoga-inquiry-cta .astro-booking-button:hover{
+  box-shadow:0 8px 22px rgba(143,91,34,.24),0 0 24px rgba(221,166,83,.66),0 0 42px rgba(221,166,83,.42);
+  transform:translateY(-2px);
+}
+</style>
