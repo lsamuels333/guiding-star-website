@@ -83,10 +83,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08}h1{font-size:
 <section class="hero"><div class="hero-inner"><div class="brandline">Guiding Star Healing Arts</div><h1 class="quote"><span>“He who looks outside dreams.</span><span>He who looks inside awakens.”</span></h1><p class="attribution">— Carl Jung</p></div></section>
 <section class="section coaching" id="coaching"><div class="wrap"><div class="coaching-bio coaching-detail-bubble">
 <h2>Hi, I'm Lindsay!</h2>
+<img class="coaching-portrait" src="Lindsay.jpeg" alt="Lindsay smiling">
 <p>As a certified Insight Coach drawing from sixteen years of immersive study in wisdom traditions from around the world, it is my honor to support your unique path.</p>
 <p>Having completed seventeen <a href="https://hridaya-yoga.com/" target="_blank" rel="noopener noreferrer">Hridaya</a> ten-day silent meditation retreats and one ten-day <a href="https://www.dhamma.org/en-US/index" target="_blank" rel="noopener noreferrer">Vipassana</a> meditation retreat, these periods of introspection nurtured a depth of presence and connection within my own heart that has shaped my experience of life ever since.</p>
 <p><strong>Stabilizing in this perspective of heart-centered presence has become my continuous practice both on and off the mat.</strong></p>
-<img class="coaching-portrait" src="Lindsay.jpeg" alt="Lindsay smiling">
 </div>
 <div class="intro coaching-heading"><h2>Coaching and Mentorship</h2></div>
 <div class="coaching-layout"><div class="coaching-left"><div class="coaching-detail-bubble">
@@ -210,6 +210,25 @@ document.getElementById('astro-web3form')?.addEventListener('submit', function(e
   .coaching-bio{margin-bottom:34px;padding:26px 24px}
   .coaching-bio .coaching-portrait{width:170px;margin-top:20px}
   .coaching-heading{margin-bottom:22px}
+}
+</style>
+
+
+<style>
+/* Place a larger oval portrait directly beneath the bio greeting. */
+.coaching-bio .coaching-portrait{
+  width:250px;
+  max-width:60%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  object-position:center 15%;
+  margin:0 auto 24px;
+  border:2px solid rgba(197,107,78,.48);
+  border-radius:50%;
+  box-shadow:0 10px 24px rgba(91,58,42,.12),0 0 18px rgba(197,107,78,.12);
+}
+@media(max-width:800px){
+  .coaching-bio .coaching-portrait{width:220px;max-width:65%;margin:0 auto 22px}
 }
 </style>
 
