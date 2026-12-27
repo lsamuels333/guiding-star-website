@@ -154,16 +154,54 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08}h1{font-size:
     <div class="h-captcha" data-captcha="true"></div>
     <button class="astro-booking-button" type="submit">Send Inquiry</button>
   </form>
+  <div id="astro-form-result" class="astro-form-note" role="status" aria-live="polite" hidden></div>
 </div>
 
 </main><footer>© 2026 Guiding Star Healing Arts · Lindsay Samuels</footer>
 <script src="https://web3forms.com/client/script.js" async defer></script>
 <script>
-document.getElementById('astro-web3form')?.addEventListener('submit', function(event) {
-  const captchaResponse = this.querySelector('textarea[name="h-captcha-response"]')?.value;
+document.getElementById('astro-web3form')?.addEventListener('submit', async function(event) {
+  event.preventDefault();
+  const form = this;
+  const captchaResponse = form.querySelector('textarea[name="h-captcha-response"]')?.value;
   if (!captchaResponse) {
-    event.preventDefault();
     alert('Please complete the CAPTCHA before sending your inquiry.');
+    return;
+  }
+
+  const button = form.querySelector('button[type="submit"]');
+  const result = document.getElementById('astro-form-result');
+  const originalButtonText = button.textContent;
+  button.disabled = true;
+  button.textContent = 'Sending...';
+  result.hidden = true;
+
+  try {
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(Object.fromEntries(new FormData(form)))
+    });
+    const data = await response.json();
+
+    if (response.ok && data.success) {
+      form.hidden = true;
+      result.textContent = 'Thank you for reaching out! Your message has been received. I look forward to connecting with you and will be in touch soon.';
+      result.hidden = false;
+    } else {
+      result.textContent = data.message || data.body?.message || 'Something went wrong. Please try again, or email me directly.';
+      result.hidden = false;
+      button.disabled = false;
+      button.textContent = originalButtonText;
+    }
+  } catch (error) {
+    result.textContent = 'Something went wrong. Please try again, or email me directly.';
+    result.hidden = false;
+    button.disabled = false;
+    button.textContent = originalButtonText;
   }
 });
 </script>
