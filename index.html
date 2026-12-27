@@ -189,7 +189,7 @@ document.getElementById('astro-web3form')?.addEventListener('submit', async func
 
     if (response.ok && data.success) {
       form.hidden = true;
-      result.textContent = 'Thank you for reaching out! Your message has been received. I look forward to connecting with you and will be in touch soon.';
+      result.textContent = 'Thank you for reaching out! Your message has been received. I look forward to connecting with you and will be in touch soon.\n\nAll good wishes,\nLindsay';
       result.hidden = false;
     } else {
       result.textContent = data.message || data.body?.message || 'Something went wrong. Please try again, or email me directly.';
